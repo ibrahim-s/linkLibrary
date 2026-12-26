@@ -1,7 +1,7 @@
 # Link Library #
 
 Autor: Ibrahim Hamadeh  
-Descargar [Versión 2.2.6][1]  
+Descargar [Versión 2.3.5][1]  
 Compatibilidad con NVDA: 2021.1 en adelante  
 
 Este complemento ayuda al usuario a organizar sus enlaces o marcadores al estilo de una biblioteca.  
@@ -27,6 +27,7 @@ Menú NVDA > Preferencias > Gestos de entrada > Link Library.
 *	Y usando el control de filtro allí mismo, puedes filtrar los enlaces que contengan palabras o frases específicas en la biblioteca.
 *	Sitúate sobre el enlace que quieras en esta lista y pulsa el menú contextual.  
 *	Desde allí puedes añadir, editar, mover el enlace a otra biblioteca, eliminar ese enlace o todos.  
+*	Consejo: situado sobre un enlace, una biblioteca o una sub-biblioteca, puedes pulsar Suprimir o Suprimir del teclado numérico para eliminar el elemento seleccionado.  
 *	Ahora, ¿quieres importar una biblioteca JSON, o exportar cualquier biblioteca como archivo JSON o HTML? Sí, puedes hacerlo, e incluso si quieres importar todos los marcadores de Firefox como JSON, también puedes hacerlo.
 *	Por ejemplo, para exportar una biblioteca, sitúate sobre la que quieras exportar y pulsa el menú contextual, baja una vez con la flecha hasta "Exportar biblioteca como", elige el tipo de archivo que quieres exportar (JSON o HTML) y pulsa Intro.  
 *	Se abrirá un diálogo para elegir la carpeta a la que quieres exportar; elige la carpeta y pulsa Intro o navega hasta el botón "Seleccionar carpeta" y púlsalo.  
@@ -38,7 +39,7 @@ Menú NVDA > Preferencias > Gestos de entrada > Link Library.
 *	Mencionado al final, pero quizás lo más importante, es que tienes la capacidad de elegir el lugar de los archivos de datos de tu complemento.  
 *	Primero, al instalar el complemento, aparecerá un cuadro de mensaje preguntándote si aceptas crear la carpeta que aloja los datos del complemento en tu directorio de usuario.  
 *	Puedes, si lo deseas, pulsar "Cancelar" y elegir el directorio requerido para alojar los archivos de datos más tarde desde el diálogo de configuración del complemento en el menú de preferencias.  
-*	Ve al menú NVDA > Preferencias > Link Library > Link Library Setting..., y abre el diálogo de ajustes.  
+*	Ve al menú NVDA > Preferencias > Link Library > Configuración de Link Library..., y abre el diálogo de ajustes.  
 *	Puedes, mediante el botón "Añadir nueva ruta", añadir una o más rutas, o eliminar cualquier ruta añadida mediante el botón "Eliminar".
 *	Tras elegir la nueva ruta predeterminada para los archivos de datos o bibliotecas en ese diálogo.  
 *	Si quieres que sea permanente, tienes que guardar la configuración pulsando Control+NVDA+C, especialmente si tu configuración no está establecida para guardarse al salir en el diálogo de opciones generales.  
@@ -56,13 +57,55 @@ Puedes añadir sub-bibliotecas a cualquier biblioteca si lo deseas.
 
 ## Añadir un enlace al vuelo ##
 
-Característica maravillosa: Añadir enlace de página web al vuelo.
+Esta función te permite añadir rápidamente el enlace de una página web a la biblioteca que elijas.
 
-Para usar esta función, primero tienes que asignarle un gesto o atajo yendo a: Menú NVDA (NVDA+N) / Preferencias / Gestos de entrada / Link Library / Añadir el enlace y título de la página web al vuelo a la biblioteca que elijas.
+Para configurarla, asigna un gesto o atajo:
+Menú NVDA (NVDA+N) → Preferencias → Gestos de entrada → Link Library → *Añadir el enlace y el título de la página web automáticamente a la biblioteca que seleccione*.
 
-Ahora, mientras navegas por la red, si quieres añadir una página a cualquier biblioteca en el complemento Link Library puedes hacerlo. Desde cualquier lugar de la página que te guste, pulsa el gesto o atajo para esta función; se abrirá una ventana que dice "Añadir enlace y título de página web a la biblioteca". En ella hay un botón que dice "Elegir biblioteca:", pulsa el botón y, desde el menú emergente que aparece, elige la biblioteca que quieras y pulsa Intro.
+Una vez configurada, así funciona mientras navegas:
 
-Eso es todo, el enlace o URL de la página web se añade a la biblioteca con su título como etiqueta, y oirás un mensaje de confirmación indicándolo. Realmente algo hermoso.
+Desde cualquier lugar de la página, pulsa el gesto o atajo de esta función. Se abrirá una ventana que dice "Añadir enlace y título de página web a la biblioteca" y que tiene un botón "Seleccionar biblioteca:". Pulsa el botón, elige en el menú emergente la biblioteca que quieras y pulsa Intro.
+
+* **Una pulsación**: tras elegir la biblioteca, el enlace (URL y título de la página) se añade directamente.
+* **Dos pulsaciones**: tras elegir la biblioteca, se abre un diálogo con la URL y la etiqueta (título de la página) ya rellenadas. Puedes editarlas y, si quieres, completar el campo "Acerca del enlace" antes de pulsar Aceptar para añadirlo.
+
+Resultado:  
+- Con una pulsación, el enlace se añade de inmediato.  
+- Con dos pulsaciones, puedes personalizarlo antes.  
+
+Un mensaje de confirmación anunciará que el enlace se ha añadido correctamente.
+
+### Cambios para 2.3.5 ###
+
+*	Corregido un error que se producía al comprobar si un elemento de la lista era una sub-biblioteca y que a veces causaba problemas al navegar por el diálogo de enlaces.
+
+### Cambios para 2.3.4 ###
+
+*	Al intentar añadir un enlace al vuelo justo después de abrirse la página web, NVDA no podía acceder al título, lo que provocaba un error.
+*	Ahora se captura el error, se muestra un cuadro de mensaje y se pide al usuario que lo intente de nuevo; la segunda vez NVDA podrá acceder al título.
+
+### Cambios para 2.3.3 ###
+
+*	Al estar en una página web y usar el gesto "Añadir enlace al vuelo":
+	*	Pulsando el gesto una vez: tras elegir la biblioteca, el enlace se añade directamente (URL y título de la página).
+	*	Pulsando el gesto dos veces: tras elegir la biblioteca, se abre un diálogo con la URL y la etiqueta (título de la página) ya rellenadas. En él puedes editar la información del enlace y, si quieres, completar el campo "Acerca del enlace" antes de pulsar Aceptar para añadirlo a la biblioteca.
+
+### Cambios para 2.3.2 ###
+
+*	Ahora, en cualquier lista, si estás sobre un enlace, una biblioteca o una sub-biblioteca, puedes eliminar el elemento con la tecla Suprimir o Suprimir del teclado numérico.
+
+### Cambios para 2.3 ###
+
+*	Añadida la navegación por dos letras en los cuadros de lista: ahora se puede navegar escribiendo dos letras consecutivas en los diálogos de bibliotecas y enlaces, y recorrer los elementos como en el explorador de archivos.
+
+### Cambios para 2.2.9 ###
+
+*	Corregido un error en el botón "Mostrar URL de origen" del diálogo de enlaces, que aparecía en idiomas distintos del inglés.
+*	Añadida documentación en español, contribuida por [Ana Giselle](https://github.com/ana-giselle-ar86).
+
+### Cambios para 2.2.7 ###
+
+*	Añadida traducción al español, contribuida por [Ana Giselle](https://github.com/ana-giselle-ar86).
 
 ### Cambios para 2.2.6 ###
 
@@ -213,4 +256,4 @@ Muy agradecido a:
 
  en caso de cualquier error o sugerencia puedes [enviarme un correo electrónico.](mailto:ibra.hamadeh@hotmail.com)
 
-[1]: https://github.com/ibrahim-s/linkLibrary/releases/download/2.2.6/linkLibrary-2.2.6.nvda-addon
+[1]: https://github.com/ibrahim-s/linkLibrary/releases/download/2.3.5/linkLibrary-2.3.5.nvda-addon
